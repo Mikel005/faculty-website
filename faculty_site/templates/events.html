@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Events & Academic Calendar - GOUNI FCIT{% endblock %}
+
+{% block content %}
+<section class="page-hero events-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="page-hero-breadcrumb"><a href="{{ url_for('index') }}">Home</a> / Events & Calendar</div>
+    <h1 class="page-hero-title">Official <em>Events</em> and Academic Calendar</h1>
+    <p class="page-hero-desc events-hero-copy">
+      Verified from Godfrey Okoye University's official academic calendar and recent university event posts.
+      Browse the session month by month, inspect each date, and jump straight to the original GOUNI source when needed.
+    </p>
+    <div class="events-hero-actions">
+      <a href="#calendarSection" class="btn-primary">Open Calendar</a>
+      <a href="#announcementsSection" class="btn-ghost">Official Highlights <span class="arrow">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="events-shell" id="calendarSection">
+  <div class="events-overview reveal">
+    <div class="section-label">Official Source Set</div>
+    <h2 class="section-title">GOUNI Session <em>2025/2026</em></h2>
+    <p class="events-overview-copy">
+      This page is powered by structured event data extracted from the university's published calendar and current
+      announcements, so the faculty website can present a cleaner, easier-to-navigate version of the same information.
+    </p>
+    <div class="events-source-strip" id="eventsSourceStrip">
+      <span class="events-loading">Loading official sources...</span>
+    </div>
+    <div class="events-metrics" id="eventsMetrics"></div>
+  </div>
+
+  <div class="calendar-layout">
+    <div class="calendar-panel reveal">
+      <div class="calendar-panel-header">
+        <div>
+          <div class="section-label">Monthly View</div>
+          <h2 class="section-title">Interactive <em>Calendar</em></h2>
+        </div>
+        <div class="calendar-controls">
+          <button type="button" class="calendar-nav-btn" id="calendarPrev" aria-label="Previous month">&larr;</button>
+          <div class="calendar-month-label" id="calendarMonthLabel">Loading...</div>
+          <button type="button" class="calendar-nav-btn" id="calendarNext" aria-label="Next month">&rarr;</button>
+        </div>
+      </div>
+
+      <div class="calendar-weekdays">
+        <div>Sun</div>
+        <div>Mon</div>
+        <div>Tue</div>
+        <div>Wed</div>
+        <div>Thu</div>
+        <div>Fri</div>
+        <div>Sat</div>
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+
+    <aside class="calendar-sidebar reveal reveal-delay-1">
+      <div class="calendar-sidebar-block">
+        <div class="calendar-sidebar-label">Selected date</div>
+        <h3 class="calendar-sidebar-title" id="selectedDateLabel">Loading...</h3>
+        <div class="calendar-sidebar-list" id="selectedDayEvents"></div>
+      </div>
+
+      <div class="calendar-sidebar-block">
+        <div class="calendar-sidebar-label">Next up</div>
+        <div class="calendar-sidebar-list" id="upcomingEventsList"></div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="events-highlights reveal" id="announcementsSection">
+    <div class="section-label">Announcements</div>
+    <h2 class="section-title">Official <em>Highlights</em></h2>
+    <p class="events-overview-copy">
+      These spotlight cards come from separate university announcements and are layered into the calendar so they do not
+      get lost inside the broader academic timetable.
+    </p>
+    <div class="event-spotlight-grid" id="announcementGrid"></div>
+  </section>
+
+  <section class="events-timeline reveal">
+    <div class="section-label">Milestones</div>
+    <h2 class="section-title">Semester <em>Timeline</em></h2>
+    <p class="events-overview-copy">
+      A compact milestone list for the most important academic, ceremony, examination, and holiday dates.
+    </p>
+    <div class="timeline-list" id="semesterTimeline"></div>
+  </section>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/events.js') }}"></script>
+{% endblock %}

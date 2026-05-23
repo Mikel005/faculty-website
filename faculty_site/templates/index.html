@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block title %}Godfrey Okoye University - Faculty of Computing and Information Technology{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag"><span></span> Enugu, Nigeria &middot; Est. 2009</div>
+    <h1 class="hero-title">
+      Build<br />
+      <em>Tomorrow's</em><br />
+      Digital<br />
+      Future
+    </h1>
+    <p class="hero-subtitle">
+      {{ faculty_profile.name }} at {{ faculty_profile.university }} brings together Computer Science,
+      Software Engineering, Cybersecurity, and Data Science for students who want to build, secure,
+      and analyse the systems shaping modern life.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('admissions') }}" class="btn-primary">Explore Programmes</a>
+      <a href="{{ url_for('research') }}" class="btn-ghost">Our Research <span class="arrow">&rarr;</span></a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    {% for stat in stats %}
+    <div class="stat-card">
+      <div class="stat-num">{{ stat.num }}{{ stat.suffix }}</div>
+      <div class="stat-label">{{ stat.label }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<section class="departments" id="departments">
+  <div class="dept-header reveal">
+    <div class="section-label">Academic Divisions</div>
+    <h2 class="section-title">Our <em>Departments</em></h2>
+  </div>
+  <div class="dept-grid">
+    {% for dept in departments %}
+    <a class="dept-card reveal reveal-delay-{{ loop.index0 % 4 }}" href="{{ url_for('department', dept_id=dept.dept_id) }}">
+      <span class="dept-icon">{{ dept.icon }}</span>
+      <div class="dept-name">{{ dept.name }}</div>
+      <p class="dept-desc">{{ dept.desc }}</p>
+      <div class="dept-meta">
+        <div class="dept-meta-item">
+          <strong>{{ dept.short }}</strong>
+          Department
+        </div>
+        <div class="dept-meta-item">
+          <strong>B.Sc.</strong>
+          Degree Pathway
+        </div>
+      </div>
+      <span class="dept-arrow">&rarr;</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="research-section" id="research">
+  <div class="research-inner">
+    <div class="research-visual reveal">
+      <div class="research-visual-inner"></div>
+      <div class="research-grid-lines"></div>
+      <div class="research-badge">
+        <div class="research-badge-title">AI, Cybersecurity, Data Science</div>
+        <div class="research-badge-meta">FACIT focus areas &middot; Research and innovation at GOUNI</div>
+      </div>
+    </div>
+    <div class="research-content">
+      <div class="reveal">
+        <div class="section-label">Applied Inquiry</div>
+        <h2 class="section-title">Research <em>Frontiers</em></h2>
+      </div>
+      <div class="research-list">
+        {% for item in research %}
+        <a class="research-item reveal reveal-delay-{{ loop.index0 % 4 }}" href="{{ url_for('research') }}">
+          <div class="research-num">{{ item.num }}</div>
+          <div>
+            <div class="research-item-title">{{ item.title }}</div>
+            <div class="research-item-meta">{{ item.lead }} &middot; {{ item.dept }} &middot; {{ item.period }}</div>
+            <span class="research-tag">{{ item.tag }}</span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      <div style="margin-top:40px;" class="reveal">
+        <a href="{{ url_for('research') }}" class="btn-ghost">View All Research <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faculty-section" id="faculty-section">
+  <div class="faculty-header">
+    <div class="reveal">
+      <div class="section-label">People</div>
+      <h2 class="section-title">Our <em>Faculty</em></h2>
+    </div>
+    <a href="{{ url_for('faculty') }}" class="btn-ghost reveal">View all faculty <span class="arrow">&rarr;</span></a>
+  </div>
+  <div class="faculty-grid">
+    {% for member in faculty[:4] %}
+    <div class="faculty-card reveal reveal-delay-{{ loop.index0 }}">
+      <div class="faculty-img">
+        <div class="faculty-emoji">{{ member.emoji }}</div>
+        <div class="faculty-gradient"></div>
+      </div>
+      <div class="faculty-info">
+        <div class="faculty-name">{{ member.name }}</div>
+        <div class="faculty-role">{{ member.role }}</div>
+        <div class="faculty-dept">{{ member.dept }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="quote-band">
+  <blockquote class="quote-text reveal">
+    "GOUNI approaches education as a dialogue of knowledge, character, and innovation."
+  </blockquote>
+  <div class="quote-author reveal reveal-delay-1">Inspired by the university's founding philosophy</div>
+</div>
+
+<section class="news-section" id="news-section">
+  <div class="reveal">
+    <div class="section-label">Official Updates</div>
+    <h2 class="section-title">News &amp; <em>Highlights</em></h2>
+  </div>
+  <div class="news-grid">
+    {% set featured = news | selectattr('featured') | list | first %}
+    {% if featured %}
+    <a class="news-featured reveal" href="{{ featured.url }}" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;color:inherit;">
+      <div class="news-featured-img">
+        <div class="news-featured-bg"></div>
+        <div class="news-featured-grid"></div>
+        <div class="news-cat">{{ featured.tag }}</div>
+      </div>
+      <div class="news-featured-body">
+        <div class="news-featured-title">{{ featured.title }}</div>
+        <div class="news-featured-summary">{{ featured.summary }}</div>
+        <div class="news-featured-meta">{{ featured.date }} &middot; {{ featured.author }} &middot; {{ featured.dept }}</div>
+      </div>
+    </a>
+    {% endif %}
+    <div class="news-list">
+      {% for item in news if not item.featured %}
+      <a class="news-item reveal reveal-delay-{{ loop.index0 % 4 }}" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
+        <div class="news-item-tag">{{ item.tag }}</div>
+        <div class="news-item-title">{{ item.title }}</div>
+        <div class="news-item-date">{{ item.date }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="admissions-section">
+  <div class="reveal">
+    <h2 class="cta-title">Start<br />Your<br /><em>FACIT</em> Path</h2>
+  </div>
+  <div class="reveal reveal-delay-1">
+    <p class="cta-desc">
+      Explore the official GOUNI admissions and student portals for the 2026/2027 cycle, payment guidance,
+      postgraduate options, and the academic calendar.
+    </p>
+    <div class="cta-links">
+      {% for link in admissions %}
+      <a href="{{ link.href }}" class="cta-link" target="_blank" rel="noopener noreferrer">
+        <div class="cta-link-title">{{ link.title }}</div>
+        <div class="cta-link-arrow">&rarr;</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

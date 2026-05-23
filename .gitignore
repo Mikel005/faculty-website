@@ -1,0 +1,32 @@
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment Variables and Secrets
+.env
+.flaskenv
+
+# Database
+instance/
+*.db
+*.sqlite3
+
+# OS stuff
+.DS_Store
+Thumbs.db
+
+# Project artifacts
+implementation_plan.md.resolved
+benchmarks/

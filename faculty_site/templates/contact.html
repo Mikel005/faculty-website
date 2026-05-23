@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Contact - GOUNI FACIT{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="page-hero-breadcrumb"><a href="{{ url_for('index') }}">Home</a> / Contact</div>
+    <h1 class="page-hero-title">Contact <em>FACIT</em></h1>
+    <p class="page-hero-desc">
+      Reach {{ faculty_profile.university }} at Thinkers Corner, Emene, Enugu State, Nigeria,
+      or jump straight to the official portals students and applicants use every day.
+    </p>
+  </div>
+</section>
+
+<div class="meta-band" style="flex-wrap:wrap;">
+  <div>
+    <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Address</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);">{{ faculty_profile.location }}</div>
+  </div>
+  <div>
+    <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Email</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold-light);">{{ faculty_profile.email }}</div>
+  </div>
+  <div>
+    <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Phone</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold-light);">{{ faculty_profile.phones[0] }}</div>
+  </div>
+  <div>
+    <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Office Hours</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);">{{ faculty_profile.office_hours }}</div>
+  </div>
+</div>
+
+<section class="inner-section">
+  <div class="reveal">
+    <div class="section-label">Reach Out</div>
+    <h2 class="section-title">Primary <em>Contact Points</em></h2>
+  </div>
+  <div class="dept-grid" style="margin-top:48px;">
+    <div class="dept-card reveal">
+      <span class="dept-icon">01</span>
+      <div class="dept-name">Visit Campus</div>
+      <p class="dept-desc">{{ faculty_profile.location }}</p>
+      <a href="{{ faculty_profile.map_url }}" class="btn-ghost" target="_blank" rel="noopener noreferrer">Open in Google Maps <span class="arrow">&rarr;</span></a>
+    </div>
+    <div class="dept-card reveal reveal-delay-1">
+      <span class="dept-icon">02</span>
+      <div class="dept-name">Call or WhatsApp</div>
+      <p class="dept-desc">
+        <a href="tel:+2349134273215" style="color:inherit;text-decoration:none;">{{ faculty_profile.phones[0] }}</a><br />
+        <a href="tel:+2347061756730" style="color:inherit;text-decoration:none;">{{ faculty_profile.phones[1] }}</a>
+      </p>
+    </div>
+    <div class="dept-card reveal reveal-delay-2">
+      <span class="dept-icon">03</span>
+      <div class="dept-name">Email Support</div>
+      <p class="dept-desc">
+        <a href="mailto:{{ faculty_profile.email }}" style="color:inherit;text-decoration:none;">{{ faculty_profile.email }}</a><br />
+        For admissions follow the official portal and university email channels.
+      </p>
+    </div>
+    <div class="dept-card reveal reveal-delay-3">
+      <span class="dept-icon">04</span>
+      <div class="dept-name">Office Hours</div>
+      <p class="dept-desc">{{ faculty_profile.office_hours }}</p>
+      <p class="dept-desc" style="margin-bottom:0;">Administrative hours reflected across official GOUNI contact pages.</p>
+    </div>
+  </div>
+</section>
+
+<section class="inner-section" style="background:var(--deep);">
+  <div class="reveal">
+    <div class="section-label">Official Links</div>
+    <h2 class="section-title">Useful <em>GOUNI Portals</em></h2>
+  </div>
+  <div class="cta-links" style="max-width:960px;margin-top:40px;">
+    {% for link in portal_links %}
+    <a href="{{ link.href }}" class="cta-link reveal reveal-delay-{{ loop.index0 % 4 }}" target="_blank" rel="noopener noreferrer">
+      <div class="cta-link-title">{{ link.title }}</div>
+      <div class="cta-link-arrow">&rarr;</div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

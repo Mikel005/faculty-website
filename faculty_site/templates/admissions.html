@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Admissions - GOUNI FACIT{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="page-hero-breadcrumb"><a href="{{ url_for('index') }}">Home</a> / Admissions</div>
+    <h1 class="page-hero-title">Apply to <em>FACIT</em></h1>
+    <p class="page-hero-desc">
+      FACIT admissions at {{ faculty_profile.university }} are built around the official 2026/2027 cycle,
+      with four computing programmes, clear entry requirements, and direct links to the university's live portals.
+    </p>
+  </div>
+</section>
+
+<div class="meta-band" style="flex-wrap:wrap;">
+  <div>
+    <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">O'Level</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);">5 credits including English and Mathematics</div>
+  </div>
+  <div>
+    <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Minimum JAMB</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold-light);">150</div>
+  </div>
+  <div>
+    <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Available Programmes</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold-light);">4 FACIT degrees</div>
+  </div>
+  <div>
+    <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Application Mode</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);">UTME, Direct Entry, or JUPEB</div>
+  </div>
+</div>
+
+<section class="inner-section" style="background:var(--deep);">
+  <div class="reveal" style="text-align:center;margin-bottom:72px;">
+    <div class="section-label" style="justify-content:center;">Entry Snapshot</div>
+    <h2 class="section-title">Official <em>Requirements</em></h2>
+  </div>
+  <div class="dept-grid reveal">
+    {% set requirements = [
+      ("01", "O'Level Requirement", "At least 5 credits in relevant subjects, including English Language and Mathematics."),
+      ("02", "JAMB Benchmark", "Computer Science is listed at 150, while other FACIT programmes also sit within the 150 benchmark band on the current admissions page."),
+      ("03", "Choice of Institution", "Candidates who did not choose GOUNI first should complete a JAMB change of institution."),
+      ("04", "Admission Completion", "Possession of the JAMB admission letter completes the admission process."),
+      ("05", "Application Form", "The official admissions page states that the form is free for most programmes."),
+      ("06", "Academic Session", "The live admissions page is now labelled for the 2026/2027 cycle.")
+    ] %}
+    {% for number, title, desc in requirements %}
+    <div class="dept-card">
+      <span class="dept-icon">{{ number }}</span>
+      <div class="dept-name">{{ title }}</div>
+      <p class="dept-desc">{{ desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="inner-section">
+  <div class="reveal">
+    <div class="section-label">Programmes</div>
+    <h2 class="section-title">FACIT <em>Degree Paths</em></h2>
+  </div>
+  <div class="dept-grid" style="margin-top:48px;">
+    {% for programme in programme_catalog %}
+    <div class="dept-card reveal reveal-delay-{{ loop.index0 % 4 }}">
+      <span class="dept-icon">0{{ loop.index }}</span>
+      <div class="dept-name">{{ programme.name }}</div>
+      <p class="dept-desc">{{ programme.focus }}</p>
+      <div class="dept-meta">
+        <div class="dept-meta-item">
+          <strong>150+</strong>
+          JAMB
+        </div>
+        <div class="dept-meta-item">
+          <strong>5</strong>
+          Credits
+        </div>
+      </div>
+      <p class="dept-desc" style="margin-top:18px;margin-bottom:0;">{{ programme.requirements }} {{ programme.entry_route }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="reveal">
+    <h2 class="cta-title">Use the<br />Official<br /><em>Portals</em></h2>
+  </div>
+  <div class="reveal reveal-delay-1">
+    <p class="cta-desc">
+      These links go directly to the live university pages for applications, fees, student access,
+      postgraduate study, and the academic calendar.
+    </p>
+    <div class="cta-links">
+      {% for link in admissions %}
+      <a href="{{ link.href }}" class="cta-link" target="_blank" rel="noopener noreferrer">
+        <div class="cta-link-title">{{ link.title }}</div>
+        <div class="cta-link-arrow">&rarr;</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

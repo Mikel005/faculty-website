@@ -1,0 +1,539 @@
+{
+  "meta": {
+    "school": "Godfrey Okoye University",
+    "session": "2025/2026",
+    "lastVerified": "2026-05-21",
+    "timezone": "Africa/Lagos",
+    "defaultDate": "2026-05-21"
+  },
+  "sources": {
+    "calendarPage": {
+      "label": "Academic calendar page",
+      "url": "https://gouni.edu.ng/academic-calendar/"
+    },
+    "calendarPdf": {
+      "label": "2025/2026 calendar PDF",
+      "url": "https://gouni.edu.ng/wp-content/uploads/2025/08/UNIVERSITY-CALENDAR-2025-2026.pdf"
+    },
+    "conferencePost": {
+      "label": "Official conference announcement",
+      "url": "https://gouni.edu.ng/international-conference-january-22-2026/"
+    },
+    "anydcPost": {
+      "label": "Official ANYDC announcement",
+      "url": "https://gouni.edu.ng/gouni-is-the-host-of-anydc/"
+    },
+    "workshopPost": {
+      "label": "Official workshop announcement",
+      "url": "https://gouni.edu.ng/a-five-day-intensive-training-workshop-aimed-at-revolutionizing-the-enugu-education-sector-has-officially-commenced-at-godfrey-okoye-university/"
+    }
+  },
+  "announcements": [
+    {
+      "title": "International Conference on Inclusive Education and Disability Communication",
+      "startDate": "2026-01-22",
+      "endDate": "2026-01-22",
+      "category": "Partnership",
+      "location": "Peter Mbah Auditorium, Godfrey Okoye University, Enugu",
+      "summary": "GOUNI announced an international conference themed 'Voices for Inclusion' through the Sapphire Initiative, the Department of Mass Communication, and the Faculty of Education.",
+      "source": "conferencePost"
+    },
+    {
+      "title": "All Nigerian Youth Debate Championship (ANYDC) 2026",
+      "startDate": "2026-03-27",
+      "endDate": "2026-03-31",
+      "category": "Competition",
+      "location": "Godfrey Okoye University, Enugu State",
+      "summary": "The university was unveiled as the institutional host partner for ANYDC 2026, a national debate tournament scheduled for 27 to 31 March 2026.",
+      "source": "anydcPost"
+    },
+    {
+      "title": "Five-day training workshop for the Enugu education sector",
+      "startDate": "2026-05-11",
+      "endDate": "2026-05-15",
+      "category": "Workshop",
+      "location": "Peter Mbah Law Auditorium, Godfrey Okoye University, Enugu",
+      "summary": "The Faculty of Education and the Enugu Centre for Experiential Learning launched a five-day workshop focused on AI-driven teaching, digital assessment, and Smart Green Schools.",
+      "source": "workshopPost"
+    }
+  ],
+  "events": [
+    {
+      "title": "Staff workshop for the 2025/2026 session",
+      "startDate": "2025-09-25",
+      "endDate": "2025-09-27",
+      "category": "Workshop",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Academic, senior administrative, and junior administrative staff workshops ahead of the new session.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "2025/2026 academic session begins",
+      "startDate": "2025-10-02",
+      "endDate": "2025-10-02",
+      "category": "Academic",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Official beginning of the 2025/2026 session and return of students to campus.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "General campus cleaning",
+      "startDate": "2025-10-03",
+      "endDate": "2025-10-03",
+      "category": "Community",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Campus-wide general cleaning scheduled immediately after student return.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Opening Mass of the academic session and roll call",
+      "startDate": "2025-10-05",
+      "endDate": "2025-10-05",
+      "category": "Ceremony",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Opening Mass for the academic session followed by roll call.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Course registration begins",
+      "startDate": "2025-10-08",
+      "endDate": "2025-10-08",
+      "category": "Academic",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Registration of courses opens for the first semester.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "COHON election",
+      "startDate": "2025-10-10",
+      "endDate": "2025-10-10",
+      "category": "Student Life",
+      "location": "Thinker's Corner and Main Campus",
+      "summary": "COHON election scheduled on both Thinker's Corner and Main Campus.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Foundation Day lecture and GOUNI Foundation Day celebration",
+      "startDate": "2025-10-21",
+      "endDate": "2025-10-21",
+      "category": "Ceremony",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "University-wide Foundation Day lecture and celebration.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Harvest thanksgiving and bazaar",
+      "startDate": "2025-10-26",
+      "endDate": "2025-10-26",
+      "category": "Community",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Harvest thanksgiving and bazaar listed in the official session calendar.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Train-the-trainer education workshop",
+      "startDate": "2025-10-27",
+      "endDate": "2025-11-05",
+      "category": "Workshop",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "A multi-day education workshop runs from 27 October through 5 November 2025.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Orientation for 100 level, direct entry, and transfer students",
+      "startDate": "2025-11-03",
+      "endDate": "2025-11-03",
+      "category": "Student Life",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Orientation session listed for fresh, direct-entry, and transfer students.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Opening Mass of the 11th convocation ceremonies",
+      "startDate": "2025-11-30",
+      "endDate": "2025-11-30",
+      "category": "Ceremony",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Convocation week opens with a formal Mass.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Convocation competition day",
+      "startDate": "2025-12-01",
+      "endDate": "2025-12-01",
+      "category": "Competition",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Competition Day is the first formal activity in convocation week.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "GOUNI marathon and press briefing",
+      "startDate": "2025-12-02",
+      "endDate": "2025-12-02",
+      "category": "Competition",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "The official calendar schedules a university marathon and press briefing.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Convocation inaugural lecture",
+      "startDate": "2025-12-03",
+      "endDate": "2025-12-03",
+      "category": "Lecture",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Inaugural lecture event during convocation week.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Students' creativity day and parents forum",
+      "startDate": "2025-12-04",
+      "endDate": "2025-12-04",
+      "category": "Community",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Convocation programming includes a students' creativity day and parents forum.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Convocation lecture",
+      "startDate": "2025-12-05",
+      "endDate": "2025-12-05",
+      "category": "Lecture",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Convocation lecture with graduands in attendance.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Convocation ceremony and award of degrees",
+      "startDate": "2025-12-06",
+      "endDate": "2025-12-06",
+      "category": "Ceremony",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Main convocation ceremony for the award of degrees.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Closing Mass of convocation",
+      "startDate": "2025-12-07",
+      "endDate": "2025-12-07",
+      "category": "Ceremony",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Convocation week closes with Mass.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "End of course registration for 200 to 500 level students",
+      "startDate": "2025-12-11",
+      "endDate": "2025-12-11",
+      "category": "Academic",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Official end date for course registration for 200 to 500 level students.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Students vacate for Christmas holiday",
+      "startDate": "2025-12-16",
+      "endDate": "2025-12-16",
+      "category": "Holiday",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Students vacate campus ahead of the Christmas break.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Christmas holiday",
+      "startDate": "2025-12-18",
+      "endDate": "2026-01-03",
+      "category": "Holiday",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Official Christmas holiday period reflected in the session calendar.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Students return from Christmas break",
+      "startDate": "2026-01-06",
+      "endDate": "2026-01-06",
+      "category": "Academic",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Students return and the session resumes after the Christmas holiday.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Midsemester examinations",
+      "startDate": "2026-01-07",
+      "endDate": "2026-01-13",
+      "category": "Examination",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Midsemester examinations scheduled in early January 2026.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Course registration for newly admitted students",
+      "startDate": "2026-02-02",
+      "endDate": "2026-02-07",
+      "category": "Academic",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Registration window for newly admitted students.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Orientation of new students",
+      "startDate": "2026-02-09",
+      "endDate": "2026-02-11",
+      "category": "Student Life",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Orientation activities for 100 level, direct-entry, and transfer students.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "First semester examinations",
+      "startDate": "2026-02-12",
+      "endDate": "2026-02-27",
+      "category": "Examination",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "First semester examination period listed in the official academic calendar.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "17th matriculation ceremony",
+      "startDate": "2026-02-27",
+      "endDate": "2026-02-27",
+      "category": "Ceremony",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Matriculation ceremony for the 2025/2026 admission cohort.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Semester holiday for students",
+      "startDate": "2026-02-28",
+      "endDate": "2026-03-08",
+      "category": "Holiday",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Semester holiday and student travel window between semesters.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Beginning of second semester and lectures",
+      "startDate": "2026-03-09",
+      "endDate": "2026-03-09",
+      "category": "Academic",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Second semester officially begins with lectures.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Second semester course registration begins",
+      "startDate": "2026-03-16",
+      "endDate": "2026-03-16",
+      "category": "Academic",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Beginning of course registration during the second semester.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Common midday Holy Mass for the Annunciation of the Lord",
+      "startDate": "2026-03-25",
+      "endDate": "2026-03-25",
+      "category": "Ceremony",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Special common midday Holy Mass marked in the session calendar.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Senate meeting for approval of results",
+      "startDate": "2026-03-27",
+      "endDate": "2026-03-27",
+      "category": "Academic",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Senate meeting for approval of results at the close of March.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "End of course registration",
+      "startDate": "2026-04-30",
+      "endDate": "2026-04-30",
+      "category": "Academic",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Official end of course registration for the second semester.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Midsemester examinations",
+      "startDate": "2026-05-04",
+      "endDate": "2026-05-08",
+      "category": "Examination",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Midsemester exams for the second semester.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Senate meeting",
+      "startDate": "2026-05-13",
+      "endDate": "2026-05-13",
+      "category": "Academic",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Senate meeting scheduled in the second semester calendar.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Common midday Mass for the Ascension of the Lord",
+      "startDate": "2026-05-14",
+      "endDate": "2026-05-14",
+      "category": "Ceremony",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Special liturgical observance listed in the official calendar.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Pentecost Sunday",
+      "startDate": "2026-05-24",
+      "endDate": "2026-05-24",
+      "category": "Ceremony",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Pentecost Sunday observance in the session calendar.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Release of examination timetable",
+      "startDate": "2026-06-01",
+      "endDate": "2026-06-01",
+      "category": "Academic",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Release of the examination timetable for the second semester.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Opening Mass of Unity Week",
+      "startDate": "2026-06-07",
+      "endDate": "2026-06-07",
+      "category": "Ceremony",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Unity Week opens with Mass according to the official calendar.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Unity Week",
+      "startDate": "2026-06-08",
+      "endDate": "2026-06-13",
+      "category": "Community",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "University Unity Week runs across the second week of June 2026.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Closing thanksgiving Mass for Unity Week",
+      "startDate": "2026-06-14",
+      "endDate": "2026-06-14",
+      "category": "Ceremony",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Closing thanksgiving Mass concludes Unity Week.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Revision week",
+      "startDate": "2026-06-15",
+      "endDate": "2026-06-19",
+      "category": "Academic",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Revision week ahead of second semester examinations.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Senate and Academic Board meeting",
+      "startDate": "2026-06-17",
+      "endDate": "2026-06-17",
+      "category": "Academic",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Senate and Academic Board meeting scheduled during revision week.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Second semester examinations",
+      "startDate": "2026-06-22",
+      "endDate": "2026-07-07",
+      "category": "Examination",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Second semester examination period, including GST dates at the start of the window.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Summer examinations",
+      "startDate": "2026-07-08",
+      "endDate": "2026-07-14",
+      "category": "Examination",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Summer examination window immediately after second semester exams.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "GIT examination for final year students",
+      "startDate": "2026-07-15",
+      "endDate": "2026-07-15",
+      "category": "Examination",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Final year students sit for the GIT examination.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Degree examinations",
+      "startDate": "2026-07-16",
+      "endDate": "2026-07-24",
+      "category": "Examination",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Degree examinations span 16 to 24 July 2026.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Thanksgiving Mass for final year students",
+      "startDate": "2026-07-26",
+      "endDate": "2026-07-26",
+      "category": "Ceremony",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Thanksgiving Mass listed for final year students after the examination period.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Project defence",
+      "startDate": "2026-07-27",
+      "endDate": "2026-07-30",
+      "category": "Academic",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Project defence schedule for final year students.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Students vacate the hostels",
+      "startDate": "2026-07-31",
+      "endDate": "2026-07-31",
+      "category": "Student Life",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Students vacate the hostels at the end of the session's final activities.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Long vacation",
+      "startDate": "2026-08-03",
+      "endDate": "2026-08-28",
+      "category": "Holiday",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Long vacation period reflected across August 2026.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Joint Senate and Academic Board meetings for approval of results",
+      "startDate": "2026-08-17",
+      "endDate": "2026-08-17",
+      "category": "Academic",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Joint Senate and Academic Board meetings for approval of results.",
+      "source": "calendarPdf"
+    },
+    {
+      "title": "Release of results",
+      "startDate": "2026-08-31",
+      "endDate": "2026-08-31",
+      "category": "Academic",
+      "location": "Godfrey Okoye University, Enugu",
+      "summary": "Official release of results at the close of the session calendar.",
+      "source": "calendarPdf"
+    }
+  ]
+}

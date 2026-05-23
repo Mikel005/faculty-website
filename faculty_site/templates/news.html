@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}News - GOUNI FACIT{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="page-hero-breadcrumb"><a href="{{ url_for('index') }}">Home</a> / News</div>
+    <h1 class="page-hero-title">Official <em>News</em></h1>
+    <p class="page-hero-desc">
+      A curated stream of recent university headlines relevant to admissions, accreditation,
+      innovation, and student achievement across GOUNI and FACIT.
+    </p>
+  </div>
+</section>
+
+<section class="inner-section" style="background:var(--deep);">
+  {% set featured = news | selectattr('featured') | list | first %}
+  {% if featured %}
+  <a class="news-featured reveal" href="{{ featured.url }}" target="_blank" rel="noopener noreferrer" style="margin-bottom:60px;max-width:900px;display:block;text-decoration:none;color:inherit;">
+    <div class="news-featured-img">
+      <div class="news-featured-bg"></div>
+      <div class="news-featured-grid"></div>
+      <div class="news-cat">{{ featured.tag }}</div>
+    </div>
+    <div class="news-featured-body">
+      <div class="news-featured-title">{{ featured.title }}</div>
+      <div class="news-featured-summary">{{ featured.summary }}</div>
+      <div class="news-featured-meta">{{ featured.date }} &middot; {{ featured.author }} &middot; {{ featured.dept }}</div>
+    </div>
+  </a>
+  {% endif %}
+
+  <div style="display:flex;flex-direction:column;max-width:900px;">
+    {% for item in news if not item.featured %}
+    <a class="news-item reveal reveal-delay-{{ loop.index0 % 4 }}" href="{{ item.url }}" target="_blank" rel="noopener noreferrer" style="padding:32px 0;">
+      <div class="news-item-tag">{{ item.tag }}</div>
+      <div class="news-item-title" style="font-size:24px;">{{ item.title }}</div>
+      <div class="news-item-date">{{ item.date }}</div>
+    </a>
+    {% endfor %}
+  </div>
+
+  <div class="reveal" style="margin-top:40px;">
+    <a href="{{ news_archive_url }}" class="btn-ghost" target="_blank" rel="noopener noreferrer">More news at gouni.edu.ng <span class="arrow">&rarr;</span></a>
+  </div>
+</section>
+{% endblock %}

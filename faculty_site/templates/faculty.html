@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Faculty - GOUNI FACIT{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="page-hero-breadcrumb"><a href="{{ url_for('index') }}">Home</a> / Faculty</div>
+    <h1 class="page-hero-title">FACIT <em>Faculty</em></h1>
+    <p class="page-hero-desc">
+      Meet the academic leadership and teaching staff shaping Computer Science, Software Engineering,
+      Cybersecurity, and Data Science at {{ faculty_profile.university }}.
+    </p>
+  </div>
+</section>
+
+<div class="meta-band" style="flex-wrap:wrap;align-items:flex-start;">
+  <div style="max-width:420px;">
+    <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Department Filter Hint</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);">Use the department label on each card to browse the FACIT teaching team.</div>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+    {% for dept in departments %}
+    <span style="border:1px solid var(--border);padding:8px 14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);">{{ dept.name }}</span>
+    {% endfor %}
+  </div>
+</div>
+
+<section class="faculty-section">
+  <div class="faculty-grid">
+    {% for member in faculty %}
+    <div class="faculty-card reveal reveal-delay-{{ loop.index0 % 4 }}">
+      <div class="faculty-img">
+        <div class="faculty-emoji">{{ member.emoji }}</div>
+        <div class="faculty-gradient"></div>
+      </div>
+      <div class="faculty-info">
+        <div class="faculty-name">{{ member.name }}</div>
+        <div class="faculty-role">{{ member.role }}</div>
+        <div class="faculty-dept">{{ member.dept }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

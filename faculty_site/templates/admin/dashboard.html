@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — GOUNI FCIT{% endblock %}
+
+{% block content %}
+<section class="inner-section">
+    <div class="reveal"
+        style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px;">
+        <div>
+            <div class="section-label">Management</div>
+            <h2 class="section-title">Admin <em>Dashboard</em></h2>
+        </div>
+        <a href="{{ url_for('logout') }}" class="btn-ghost" style="font-size: 12px; padding: 10px 20px;">Logout</a>
+    </div>
+
+    <div class="reveal reveal-delay-1"
+        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 40px;">
+
+        <!-- DEPARTMENTS SECTION -->
+        <div style="background: var(--card); padding: 30px; border: 1px solid var(--border);">
+            <h3
+                style="font-family: 'Cinzel', serif; font-size: 16px; letter-spacing: .1em; margin-bottom: 20px; color: var(--gold);">
+                Departments</h3>
+            <div style="max-height: 300px; overflow-y: auto; margin-bottom: 20px;">
+                {% for d in depts %}
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--deep);">
+                    <span style="font-size: 14px;">{{ d.name }}</span>
+                    <a href="{{ url_for('delete_department', id=d.id) }}"
+                        style="color: #ff6b6b; font-size: 12px; text-decoration: none;">Delete</a>
+                </div>
+                {% endfor %}
+            </div>
+            <form action="{{ url_for('add_department') }}" method="POST">
+                <input type="text" name="name" placeholder="Dept Name" required
+                    style="width: 100%; background: var(--deep); border: 1px solid var(--border); padding: 8px; color: var(--white); margin-bottom: 10px; font-size: 13px;">
+                <input type="text" name="dept_id" placeholder="id (e.g. cs)" required
+                    style="width: 100%; background: var(--deep); border: 1px solid var(--border); padding: 8px; color: var(--white); margin-bottom: 10px; font-size: 13px;">
+                <input type="text" name="icon" placeholder="Emoji icon" required
+                    style="width: 100%; background: var(--deep); border: 1px solid var(--border); padding: 8px; color: var(--white); margin-bottom: 10px; font-size: 13px;">
+                <input type="text" name="short" placeholder="Short (e.g. CS)" required
+                    style="width: 100%; background: var(--deep); border: 1px solid var(--border); padding: 8px; color: var(--white); margin-bottom: 10px; font-size: 13px;">
+                <textarea name="desc" placeholder="Description" required
+                    style="width: 100%; background: var(--deep); border: 1px solid var(--border); padding: 8px; color: var(--white); margin-bottom: 10px; font-size: 13px; height: 60px;"></textarea>
+                <input type="text" name="head" placeholder="Head Name" required
+                    style="width: 100%; background: var(--deep); border: 1px solid var(--border); padding: 8px; color: var(--white); margin-bottom: 10px; font-size: 13px;">
+                <button type="submit" class="btn-primary"
+                    style="width: 100%; border: none; padding: 10px; font-size: 12px; cursor: pointer;">Add
+                    Department</button>
+            </form>
+        </div>
+
+        <!-- Additional sections for News, Faculty, etc. could be added here in a similar way -->
+        <div style="background: var(--card); padding: 30px; border: 1px solid var(--border); opacity: 0.5;">
+            <h3
+                style="font-family: 'Cinzel', serif; font-size: 16px; letter-spacing: .1em; margin-bottom: 20px; color: var(--gold);">
+                News & Others</h3>
+            <p style="font-size: 13px; color: var(--muted);">Extended management for News, Research, and Faculty can be
+                accessed via the modular API or added here as needed.</p>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

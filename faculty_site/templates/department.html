@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}{{ dept.name }} - GOUNI FACIT{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="page-hero-breadcrumb">
+      <a href="{{ url_for('index') }}">Home</a> /
+      <a href="{{ url_for('index') }}#departments">Departments</a> /
+      {{ dept.short }}
+    </div>
+    <div style="font-size:48px;margin-bottom:16px;">{{ dept.icon }}</div>
+    <h1 class="page-hero-title"><em>{{ dept.name }}</em></h1>
+    <p class="page-hero-desc">{{ dept.desc }}</p>
+  </div>
+</section>
+
+<div class="meta-band">
+  <div>
+    <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Department Lead</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);">{{ dept.head }}</div>
+  </div>
+  <div>
+    <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Award</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold-light);">B.Sc. {{ dept.name }}</div>
+  </div>
+  <div>
+    <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Entry Route</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold-light);">UTME / Direct Entry / JUPEB</div>
+  </div>
+</div>
+
+{% if research %}
+<section class="inner-section" style="background:var(--deep);">
+  <div class="reveal">
+    <div class="section-label">Active Work</div>
+    <h2 class="section-title">Department <em>Research</em></h2>
+  </div>
+  <div class="research-list" style="margin-top:40px;">
+    {% for item in research %}
+    <div class="research-item reveal reveal-delay-{{ loop.index0 % 4 }}">
+      <div class="research-num">{{ item.num }}</div>
+      <div>
+        <div class="research-item-title">{{ item.title }}</div>
+        <div class="research-item-meta">{{ item.lead }} &middot; {{ item.period }}</div>
+        <span class="research-tag">{{ item.tag }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if faculty %}
+<section class="inner-section">
+  <div class="reveal">
+    <div class="section-label">People</div>
+    <h2 class="section-title">Department <em>Faculty</em></h2>
+  </div>
+  <div class="faculty-grid" style="margin-top:48px;">
+    {% for member in faculty %}
+    <div class="faculty-card reveal reveal-delay-{{ loop.index0 % 4 }}">
+      <div class="faculty-img">
+        <div class="faculty-emoji">{{ member.emoji }}</div>
+        <div class="faculty-gradient"></div>
+      </div>
+      <div class="faculty-info">
+        <div class="faculty-name">{{ member.name }}</div>
+        <div class="faculty-role">{{ member.role }}</div>
+        <div class="faculty-dept">{{ member.dept }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<div style="padding:60px;text-align:center;border-top:1px solid var(--border);position:relative;z-index:2;">
+  <a href="{{ url_for('index') }}#departments" class="btn-ghost">&larr; Back to All Departments</a>
+</div>
+{% endblock %}

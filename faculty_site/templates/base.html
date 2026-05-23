@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>{% block title %}Faculty of Computing and Information Technology - Godfrey Okoye University{% endblock %}</title>
+  <script>
+    (function () {
+      try {
+        var storedTheme = localStorage.getItem("gouni-theme");
+        var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        var theme = storedTheme || (prefersLight ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo.png') }}" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav id="mainNav">
+    <a href="{{ url_for('index') }}" class="nav-logo">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="GOUNI logo" class="logo-img" />
+      <span>GOUNI &middot; FACIT</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('index') }}#departments" {% if request.endpoint == 'index' %}class="active" {% endif %}>Departments</a></li>
+      <li><a href="{{ url_for('research') }}" {% if request.endpoint == 'research' %}class="active" {% endif %}>Research</a></li>
+      <li><a href="{{ url_for('faculty') }}" {% if request.endpoint == 'faculty' %}class="active" {% endif %}>Faculty</a></li>
+      <li><a href="{{ url_for('news') }}" {% if request.endpoint == 'news' %}class="active" {% endif %}>News</a></li>
+      <li><a href="{{ url_for('events') }}" {% if request.endpoint == 'events' %}class="active" {% endif %}>Calendar</a></li>
+      <li><a href="{{ url_for('admissions') }}" {% if request.endpoint == 'admissions' %}class="active" {% endif %}>Admissions</a></li>
+      <li><a href="{{ url_for('contact') }}" {% if request.endpoint == 'contact' %}class="active" {% endif %}>Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+        <span class="theme-toggle-track">
+          <span class="theme-toggle-option">Light</span>
+          <span class="theme-toggle-option">Dark</span>
+          <span class="theme-toggle-knob"></span>
+        </span>
+      </button>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="{{ url_for('admissions') }}" class="nav-cta">Apply Now</a>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="{{ url_for('index') }}#departments">Departments</a></li>
+      <li><a href="{{ url_for('research') }}">Research</a></li>
+      <li><a href="{{ url_for('faculty') }}">Faculty</a></li>
+      <li><a href="{{ url_for('news') }}">News</a></li>
+      <li><a href="{{ url_for('events') }}">Calendar</a></li>
+      <li><a href="{{ url_for('admissions') }}">Admissions</a></li>
+      <li><a href="{{ url_for('contact') }}">Contact</a></li>
+      <li class="mobile-theme-item">
+        <button class="theme-toggle theme-toggle-mobile" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+          <span class="theme-toggle-track">
+            <span class="theme-toggle-option">Light</span>
+            <span class="theme-toggle-option">Dark</span>
+            <span class="theme-toggle-knob"></span>
+          </span>
+        </button>
+      </li>
+      <li><a href="{{ url_for('admissions') }}" class="mobile-apply">Apply Now &rarr;</a></li>
+    </ul>
+  </div>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="{{ url_for('index') }}" class="footer-logo">
+          <img src="{{ url_for('static', filename='img/logo.png') }}" alt="GOUNI logo" class="logo-img-footer" />
+          <span>{{ faculty_profile.name }}</span>
+        </a>
+        <p class="footer-tagline">
+          {{ faculty_profile.university }}'s {{ faculty_profile.short_name }} brings together Computer Science,
+          Software Engineering, Cybersecurity, and Data Science in a practical, innovation-focused learning environment.
+        </p>
+        <ul class="footer-links">
+          <li><a href="{{ faculty_profile.map_url }}" target="_blank" rel="noopener noreferrer">{{ faculty_profile.location }}</a></li>
+          <li><a href="mailto:{{ faculty_profile.email }}">{{ faculty_profile.email }}</a></li>
+          <li><a href="tel:+2349134273215">{{ faculty_profile.phones[0] }}</a></li>
+          <li><a href="tel:+2347061756730">{{ faculty_profile.phones[1] }}</a></li>
+        </ul>
+        <div class="footer-social">
+          <a href="https://gouni.edu.ng/fill-admission-form/" target="_blank" rel="noopener noreferrer">Admission Portal</a>
+          <a href="https://student.erp.gouni.edu.ng/" target="_blank" rel="noopener noreferrer">Student Portal</a>
+          <a href="https://gouni.mlasolutions.com/" target="_blank" rel="noopener noreferrer">Library</a>
+          <a href="https://1069gouniradio.com/" target="_blank" rel="noopener noreferrer">GOUNI Radio</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Faculty</div>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('index') }}">About FACIT</a></li>
+          <li><a href="{{ url_for('index') }}#departments">Departments</a></li>
+          <li><a href="{{ url_for('research') }}">Research</a></li>
+          <li><a href="{{ url_for('faculty') }}">Faculty</a></li>
+          <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">GOUNI Portals</div>
+        <ul class="footer-links">
+          <li><a href="https://gouni.edu.ng/fill-admission-form/" target="_blank" rel="noopener noreferrer">Admission Portal</a></li>
+          <li><a href="https://fees.gouni.edu.ng/" target="_blank" rel="noopener noreferrer">Fees Portal</a></li>
+          <li><a href="https://student.erp.gouni.edu.ng/" target="_blank" rel="noopener noreferrer">Student Portal</a></li>
+          <li><a href="https://gouni.edu.ng/academic-calendar/" target="_blank" rel="noopener noreferrer">Academic Calendar</a></li>
+          <li><a href="https://pg.gouni.edu.ng/" target="_blank" rel="noopener noreferrer">PG School</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Resources</div>
+        <ul class="footer-links">
+          <li><a href="https://onlinelearning.gouni.edu.ng/" target="_blank" rel="noopener noreferrer">Online Learning</a></li>
+          <li><a href="https://gouni.mlasolutions.com/" target="_blank" rel="noopener noreferrer">Library</a></li>
+          <li><a href="{{ url_for('news') }}">News</a></li>
+          <li><a href="{{ url_for('events') }}">Session Calendar</a></li>
+          <li><a href="{{ url_for('contact') }}">Campus Contact Page</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; 2026 {{ faculty_profile.university }} &middot; {{ faculty_profile.name }}.</div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+
+</html>
