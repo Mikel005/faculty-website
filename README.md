@@ -29,6 +29,7 @@ A sophisticated and modern web portal designed for academic faculties to showcas
 
 ## 🚀 Getting Started
 
+
 ### Prerequisites
 
 -   Python 3.8+
